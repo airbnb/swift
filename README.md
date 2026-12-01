@@ -1609,30 +1609,47 @@ _You can enable the following settings in Xcode by running [this script](https:/
 
   </details>
 
-- <a id='prefer-switch-over-if-case'></a>(<a href='#prefer-switch-over-if-case'>link</a>) - **Prefer exhaustive `switch` statements over `if case ... else` statements.**
+- <a id='prefer-switch-over-if-case'></a>(<a href='#prefer-switch-over-if-case'>link</a>) - **Prefer `switch` statements over exhaustive `if case ... else` statements and `guard case` statements.**
 
   <details>
+
+  <!-- ai-skill-include: not fully autocorrectable -->
 
   [![SwiftFormat: ifCase](https://img.shields.io/badge/SwiftFormat-ifCase-7B0051.svg)](https://swiftformat.info/rules/prerelease#ifCase)
 
   #### Why?
 
-  Switch statements are the canonical way to exhaustively switch over an enum. An `if case .. else` statement is also handling all cases, but lacks the full exhaustiveness checking of switch statements (for example, that a `default:` case is unreachable if the switch statement explicitly switches over all of the enum's cases).
+  An `if case ... else` or `guard case` can handle all unmatched enum cases through the same fallback. Listing each case explicitly in a `switch` lets the compiler flag the switch when a new case is added. In a computed property, a `switch` expression can provide the value directly.
+
+  These examples assume an enum with two cases, `.planet(Planet)` and `.star`.
 
   ```swift
   // WRONG
-  if case let .success(planet) = scanResult {
-    catalog(planet)
-  } else {
-    resumeScanning()
+  var planet: Planet? {
+    if case .planet(let planet) = self {
+      return planet
+    } else {
+      return nil
+    }
+  }
+
+  // WRONG
+  var planet: Planet? {
+    guard case .planet(let planet) = self else {
+      return nil
+    }
+
+    return planet
   }
 
   // RIGHT
-  switch scanResult {
-  case .success(let planet):
-    catalog(planet)
-  default:
-    resumeScanning()
+  var planet: Planet? {
+    switch self {
+    case .planet(let planet):
+      planet
+    case .star:
+      nil
+    }
   }
   ```
 
