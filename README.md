@@ -1643,9 +1643,9 @@ _You can enable the following settings in Xcode by running [this script](https:/
   var planet: Planet? {
     if case .planet(let planet) = self {
       return planet
-    } else {
-      return nil
     }
+
+    return nil
   }
 
   // WRONG
