@@ -616,7 +616,7 @@ _You can enable the following settings in Xcode by running [this script](https:/
 
   </details>
 
-- <a id='unwrap-short-expressions'></a>(<a href='#unwrap-short-expressions'>link</a>) **Avoid wrapping simple expressions and declaration signatures that fit on a single line.** This includes single-parameter function declarations, single-argument function calls, single-operator expressions, etc, but does not include any comma-separated list like multi-element collections, function declarations, or function calls.
+- <a id='unwrap-short-expressions'></a>(<a href='#unwrap-short-expressions'>link</a>) **Avoid wrapping simple expressions and declaration signatures that fit on a single line.** Examples include single-parameter function declarations, single-argument function calls, individual function arguments, assignments, and type names. Keep existing line breaks in collection literals and lists with multiple wrapped elements.
 
   <details>
 
@@ -653,11 +653,6 @@ _You can enable the following settings in Xcode by running [this script](https:/
   let distance = planet.distance(
     to: sun
   )
-
-  #expect(
-    SolarSystem.planet(named: "Earth", includeDwarfPlanets: false)
-      == .earth
-  )
   ```
 
   ```swift
@@ -679,8 +674,6 @@ _You can enable the following settings in Xcode by running [this script](https:/
   solarSystem = SolarSystem(star: sun)
 
   let distance = planet.distance(to: sun)
-
-  #expect(SolarSystem.planet(named: "Earth", includeDwarfPlanets: false) == .earth)
   ```
 
   ```swift
@@ -698,6 +691,10 @@ _You can enable the following settings in Xcode by running [this script](https:/
     planets: innerPlanets,
   )
 
+  Text("Spaceship")
+    .font(.title)
+    .foregroundStyle(.secondary)
+    
   func distance(
     from star: Star,
     to planet: Planet,
@@ -711,6 +708,12 @@ _You can enable the following settings in Xcode by running [this script](https:/
   >: View {
     ...
   }
+
+  // ALSO RIGHT: Wrapping around infix operators is permitted.
+  #expect(
+    SolarSystem.planet(named: "Earth", includeDwarfPlanets: false)
+      == .earth
+  )
   ```
 
   </details>
