@@ -1615,11 +1615,28 @@ _You can enable the following settings in Xcode by running [this script](https:/
 
   <!-- ai-skill-include: not fully autocorrectable -->
 
-  [![SwiftFormat: ifCase](https://img.shields.io/badge/SwiftFormat-ifCase-7B0051.svg)](https://swiftformat.info/rules/prerelease#ifCase)
+  [![SwiftFormat: ifCase](https://img.shields.io/badge/SwiftFormat-ifCase-7B0051.svg)](https://swiftformat.info/rules/prerelease#ifCase) [![SwiftFormat: guardCase](https://img.shields.io/badge/SwiftFormat-guardCase-7B0051.svg)](https://swiftformat.info/rules/prerelease#guardCase)
 
   #### Why?
 
-  An `if case ... else` or `guard case` can handle all unmatched enum cases through the same fallback. Listing each case explicitly in a `switch` lets the compiler flag the switch when a new case is added. In a computed property, a `switch` expression can provide the value directly.
+  Switch statements are the canonical way to exhaustively switch over an enum. An exhaustive `if case .. else` statement (or an `if case` / `guard case` followed by a `return` statement) is also handling all cases exhaustively, but lacks the full exhaustiveness checking of switch statements. For example, that a `default:` case is unreachable if the switch statement explicitly switches over all of the enum's cases.
+
+  ```swift
+  // WRONG
+  if case let .success(planet) = scanResult {
+    catalog(planet)
+  } else {
+    resumeScanning()
+  }
+
+  // RIGHT
+  switch scanResult {
+  case .success(let planet):
+    catalog(planet)
+  default:
+    resumeScanning()
+  }
+  ```
 
   These examples assume an enum with two cases, `.planet(Planet)` and `.star`.
 
