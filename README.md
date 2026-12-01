@@ -1638,8 +1638,6 @@ _You can enable the following settings in Xcode by running [this script](https:/
   }
   ```
 
-  These examples assume an enum with two cases, `.planet(Planet)` and `.star`.
-
   ```swift
   // WRONG
   var planet: Planet? {
