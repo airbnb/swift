@@ -1609,7 +1609,7 @@ _You can enable the following settings in Xcode by running [this script](https:/
 
   </details>
 
-- <a id='prefer-switch-over-if-case'></a>(<a href='#prefer-switch-over-if-case'>link</a>) - **Prefer `switch` statements over exhaustive `if case ... else` statements and `guard case` statements.**
+- <a id='prefer-switch-over-if-case'></a>(<a href='#prefer-switch-over-if-case'>link</a>) - **Prefer `switch` statements over exhaustive `if case ... else` statements and exhaustive `guard case` statements.**
 
   <details>
 
