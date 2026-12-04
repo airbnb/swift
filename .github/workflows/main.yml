@@ -55,7 +55,7 @@ jobs:
 
   site-build:
     name: Test Site
-    runs-on: macos-15
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
       - uses: ruby/setup-ruby@v1
