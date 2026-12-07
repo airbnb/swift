@@ -93,6 +93,7 @@
 --rules linebreakAtEndOfFile
 --rules typeSugar
 --rules wrap
+--rules unwrap
 --rules wrapMultilineStatementBraces
 --rules wrapArguments
 --rules wrapAttributes

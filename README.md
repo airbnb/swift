@@ -616,6 +616,108 @@ _You can enable the following settings in Xcode by running [this script](https:/
 
   </details>
 
+- <a id='unwrap-short-expressions'></a>(<a href='#unwrap-short-expressions'>link</a>) **Avoid wrapping simple expressions and declaration signatures that fit on a single line.** Examples include single-parameter function declarations, single-argument function calls, individual function arguments, assignments, and type names. Keep existing line breaks in collection literals and lists with multiple wrapped elements.
+
+  <details>
+
+  [![SwiftFormat: unwrap](https://img.shields.io/badge/SwiftFormat-unwrap-7B0051.svg)](https://swiftformat.info/rules/prerelease#unwrap)
+
+  ```swift
+  // WRONG
+  func distance(
+    to planet: Planet
+  ) -> Planet {
+    ...
+  }
+
+  func distance(to planet: AstronomyFoundation.Planet) -> AstronomyFoundation.
+    Distance
+  {
+    ...
+  }
+
+  func explore(
+    planet: Planet =
+      .earth
+  ) { ... }
+
+  struct SpaceshipView<
+    Content: View
+  >: View {
+    ...
+  }
+
+  solarSystem =
+    SolarSystem(star: sun)
+
+  let distance = planet.distance(
+    to: sun
+  )
+  ```
+
+  ```swift
+  // RIGHT
+  func distance(to planet: Planet) -> Planet {
+    ...
+  }
+
+  func distance(to planet: AstronomyFoundation.Planet) -> AstronomyFoundation.Distance {
+    ...
+  }
+
+  func explore(planet: Planet = .earth) { ... }
+
+  struct SpaceshipView<Content: View>: View {
+    ...
+  }
+
+  solarSystem = SolarSystem(star: sun)
+
+  let distance = planet.distance(to: sun)
+  ```
+
+  ```swift
+  // ALSO RIGHT: It is always permitted to wrap a parameter list, argument list, or collection
+  // with multiple elements, even if it could fit on a single line.
+  let innerPlanets = [
+    mercury,
+    venus,
+    earth,
+    mars,
+  ]
+
+  let solarSystem = SolarSystem(
+    star: sun,
+    planets: innerPlanets,
+  )
+
+  Text("Spaceship")
+    .font(.title)
+    .foregroundStyle(.secondary)
+    
+  func distance(
+    from star: Star,
+    to planet: Planet,
+  ) -> Distance {
+    ...
+  }
+
+  struct SpaceshipView<
+    Controls: View,
+    Display: View,
+  >: View {
+    ...
+  }
+
+  // ALSO RIGHT: Wrapping around infix operators is permitted.
+  #expect(
+    SolarSystem.planet(named: "Earth", includeDwarfPlanets: false)
+      == .earth
+  )
+  ```
+
+  </details>
+
 - <a id='no-space-inside-collection-brackets'></a>(<a href='#no-space-inside-brackets'>link</a>) **There should be no spaces inside the brackets of collection literals.**
 
   <details>
