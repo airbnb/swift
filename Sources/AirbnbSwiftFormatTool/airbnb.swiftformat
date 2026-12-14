@@ -133,6 +133,7 @@
 --rules conditionalAssignment
 --rules ifExpressions
 --rules ifCase
+--rules guardCase
 --rules wrapMultilineConditionalAssignment
 --rules wrapFunctionBodies
 --rules wrapPropertyBodies

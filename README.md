@@ -1609,15 +1609,17 @@ _You can enable the following settings in Xcode by running [this script](https:/
 
   </details>
 
-- <a id='prefer-switch-over-if-case'></a>(<a href='#prefer-switch-over-if-case'>link</a>) - **Prefer exhaustive `switch` statements over `if case ... else` statements.**
+- <a id='prefer-switch-over-if-case'></a>(<a href='#prefer-switch-over-if-case'>link</a>) - **Prefer `switch` statements over exhaustive `if case ... else` statements and exhaustive `guard case` statements.**
 
   <details>
 
-  [![SwiftFormat: ifCase](https://img.shields.io/badge/SwiftFormat-ifCase-7B0051.svg)](https://swiftformat.info/rules/prerelease#ifCase)
+  <!-- ai-skill-include: not fully autocorrectable -->
+
+  [![SwiftFormat: ifCase](https://img.shields.io/badge/SwiftFormat-ifCase-7B0051.svg)](https://swiftformat.info/rules/prerelease#ifCase) [![SwiftFormat: guardCase](https://img.shields.io/badge/SwiftFormat-guardCase-7B0051.svg)](https://swiftformat.info/rules/prerelease#guardCase)
 
   #### Why?
 
-  Switch statements are the canonical way to exhaustively switch over an enum. An `if case .. else` statement is also handling all cases, but lacks the full exhaustiveness checking of switch statements (for example, that a `default:` case is unreachable if the switch statement explicitly switches over all of the enum's cases).
+  Switch statements are the canonical way to exhaustively switch over an enum. An exhaustive `if case .. else` statement (or an `if case` / `guard case` followed by a `return` statement) is also handling all cases exhaustively, but lacks the full exhaustiveness checking of switch statements. For example, that a `default:` case is unreachable if the switch statement explicitly switches over all of the enum's cases.
 
   ```swift
   // WRONG
@@ -1633,6 +1635,36 @@ _You can enable the following settings in Xcode by running [this script](https:/
     catalog(planet)
   default:
     resumeScanning()
+  }
+  ```
+
+  ```swift
+  // WRONG
+  var planet: Planet? {
+    if case .planet(let planet) = self {
+      return planet
+    }
+
+    return nil
+  }
+
+  // WRONG
+  var planet: Planet? {
+    guard case .planet(let planet) = self else {
+      return nil
+    }
+
+    return planet
+  }
+
+  // RIGHT
+  var planet: Planet? {
+    switch self {
+    case .planet(let planet):
+      planet
+    case .star:
+      nil
+    }
   }
   ```
 
