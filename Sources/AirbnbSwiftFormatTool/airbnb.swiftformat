@@ -80,6 +80,7 @@
 --rules redundantParens
 --rules redundantReturn
 --rules redundantSelf
+--rules redundantStaticSelf
 --rules redundantPattern
 --rules redundantGet
 --rules redundantFileprivate
