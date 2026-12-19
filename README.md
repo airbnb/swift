@@ -472,7 +472,7 @@ _You can enable the following settings in Xcode by running [this script](https:/
 
   <!-- ai-skill-include: not fully autocorrectable -->
 
-  [![SwiftFormat: redundantSelf](https://img.shields.io/badge/SwiftFormat-redundantSelf-7B0051.svg)](https://swiftformat.info/rules/prerelease#redundantSelf)
+  [![SwiftFormat: redundantSelf](https://img.shields.io/badge/SwiftFormat-redundantSelf-7B0051.svg)](https://swiftformat.info/rules/prerelease#redundantSelf) [![SwiftFormat: redundantStaticSelf](https://img.shields.io/badge/SwiftFormat-redundantStaticSelf-7B0051.svg)](https://swiftformat.info/rules/prerelease#redundantStaticSelf)
 
   ```swift
   final class Listing {
@@ -502,6 +502,16 @@ _You can enable the following settings in Xcode by running [this script](https:/
 
       // RIGHT
       save()
+    }
+
+    private static let defaultCapacity = 4
+
+    private static func makeDefault() -> Listing {
+      // WRONG
+      Listing(capacity: Self.defaultCapacity, allowsPets: false)
+
+      // RIGHT
+      Listing(capacity: defaultCapacity, allowsPets: false)
     }
   }
   ```

@@ -47,8 +47,8 @@ let package = Package(
 
     .binaryTarget(
       name: "swiftformat",
-      url: "https://github.com/calda/SwiftFormat-nightly/releases/download/2026-11-28/SwiftFormat.artifactbundle.zip",
-      checksum: "175ed763ac68900d375a384ab685ef648426fac53c4ab3b72fa8407184a4a3e6"
+      url: "https://github.com/calda/SwiftFormat-nightly/releases/download/2026-12-17/SwiftFormat.artifactbundle.zip",
+      checksum: "b534fd20f978a73fd807bcfc4dd7f9bd59a4a8fd2f5db6cbde0a68a9287056f7"
     ),
 
     .binaryTarget(
